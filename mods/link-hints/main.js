@@ -1,16 +1,9 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { focused, settings, hc, props, closeOverlay, theme, notify } from "herdr";
-import { ALPHABET, ROW_HEIGHT, extractLinks, labelLinks, pageRows } from "./links.js";
+import { appHome, checking, exec, focused, settings, hc, props, closeOverlay, theme, notify } from "herdr";
+import { ALPHABET, ROW_HEIGHT, readLinks, pageRows } from "./links.js";
 
 const MONO = "JetBrains Mono";
-
-async function readLinks(terminal) {
-  // Screen only: a history read can send scroll input to a full-screen program.
-  const { code, stdout } = await hc(["read", "--json", "--lines", "0", terminal]);
-  if (code !== 0) throw new Error("Could not read this terminal. Close and try again.");
-  return labelLinks(extractLinks(JSON.parse(stdout).text));
-}
 
 export default class LinkHints extends View {
   init(_props, cx) {
@@ -23,13 +16,13 @@ export default class LinkHints extends View {
     this.message = terminal ? "Reading links…" : "Focus a terminal first.";
     this.handle = cx.focus_handle();
     this.handle.focus();
-    if (!terminal) return;
+    if (!terminal || checking()) return;
     cx.spawn(async cx => {
       try {
-        this.links = await readLinks(terminal);
+        this.links = await readLinks(terminal, hc, exec, appHome());
         this.message = this.links.length ? "" : "No links on this screen.";
-      } catch (error) {
-        this.message = error?.message ?? "Could not read this terminal.";
+      } catch (_) {
+        this.message = "Could not read this terminal. Close and try again.";
       }
       cx.notify();
     });
@@ -45,9 +38,15 @@ export default class LinkHints extends View {
 
   activate(link, copy, cx) {
     if (!link) return;
+    // A guessed hint may be on another page. Show that destination first.
+    if (!this.visible?.includes(link)) {
+      this.at = this.rows().indexOf(link);
+      cx.notify();
+      return;
+    }
     if (copy) {
       cx.write_to_clipboard(link.url);
-      notify({ title: "Link copied", body: link.url });
+      notify({ title: "Link copied" });
     } else {
       cx.open_url(link.url);
     }
@@ -94,6 +93,7 @@ export default class LinkHints extends View {
     const t = theme(), rows = this.rows();
     const height = window.viewport_size().height / (Number(settings().zoom) || 1);
     const { start, visible } = pageRows(rows, this.at, height);
+    this.visible = visible;
     const count = visible.length < rows.length ? `${this.at + 1} / ${rows.length}` : `${rows.length}`;
     const panel = v_flex().id("link-hints-panel").absolute().right(16).bottom(16).w(480).max_w("95%")
       .p(10).gap(6).rounded(8).border(1).border_color(t.border).bg(t.popover).text_color(t.foreground).text_size(12)
