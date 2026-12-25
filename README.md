@@ -1,10 +1,17 @@
 # Herdr Workbench
 
-A [Herdr App](https://github.com/herdrdev/herdr-app) layout for working across projects.
+A [Herdr App](https://github.com/herdrdev/herdr-app) layout for coordinating coding agents across repositories.
 Use the left sidebar to switch Spaces and see which agents need input.
 Keep your terminal in the centre and inspect code, tasks or running servers on the right.
 
 ![Illustrated layout with example projects and agents on the left, a terminal in the middle and Git changes on the right](docs/layout.svg)
+
+Workbench is designed for setups where a workspace repository acts as a **control plane**.
+It holds shared instructions, plans and tasks. Each project keeps its own Git history.
+
+Open a Herdr Space at the workspace root to [review changes](mods/workspace-changes/README.md#choose-a-scope)
+across the repositories linked through `workspace.json`. For a single repository,
+use **Focused** mode without a workspace file.
 
 ## What’s included
 
