@@ -3,6 +3,8 @@
 Enable the [Ctrl+Shift+H shortcut](../../docs/guide.md#keyboard-shortcuts) to list
 web addresses on the focused terminal’s screen.
 
+![Link picker showing four example destinations with letter hints and the first URL selected](../../gallery/link-hints/preview.png)
+
 - Check the destination in the list. Hover over a long URL to see it in full.
 - Type a hint to open the link, or hold **Shift** to copy it. Arrows and **Enter** work too.
   A hint outside the current page selects the row first. Press **Enter** to open or **Shift+Enter** to copy.

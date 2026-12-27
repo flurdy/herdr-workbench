@@ -4,6 +4,8 @@ Agents appear in this order: **Pinned → Needs input → Working → Recent →
 Recent includes finished and idle agents. Working starts expanded and remembers your choice.
 Each agent has its own logo colour to help distinguish sessions of the same program.
 
+![T3 Inbox grouping two agents that need input, two working agents and one recently completed task](../../gallery/t3-inbox/preview.png)
+
 Use **Alt+↑** and **Alt+↓** to follow inbox order, including folded agents.
 The optional [Ctrl+Shift+S shortcut](../../docs/guide.md#keyboard-shortcuts) settles
 or restores an agent.

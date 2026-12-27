@@ -2,6 +2,8 @@
 
 Choose **PRs** in the right panel to see your open PRs and review requests across this Space’s workspace.
 
+![Atlas PRs panel with three open pull requests, their CI and review status, and two requests for review](../../gallery/pull-requests/preview.png)
+
 It starts **off**. Click **Turn on** once per workspace; **Turn off** is at the bottom. Until then it only reads local Git remotes and never contacts GitHub.
 
 - Click a PR to open it in the browser.

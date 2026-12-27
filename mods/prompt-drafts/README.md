@@ -3,7 +3,9 @@
 Write the next few prompts while an agent is busy. Open **Drafts** on the right,
 click the editor and type. Enter adds a line; it never sends the prompt.
 
-![Illustrated queue of two Atlas prompts with the first draft selected for editing](../../docs/drafts.svg)
+![Three prompt drafts with Index field notes selected, its multiline text and controls to reorder, remove or copy it](../../gallery/prompt-drafts/preview.png)
+
+[Illustrated example with the first draft selected](../../docs/drafts.svg)
 
 - **+ New** adds a draft. Select any row to edit it. **Up** and **Down** move it in the list.
 - **Copy** puts the entire selected draft on the system clipboard, including indentation

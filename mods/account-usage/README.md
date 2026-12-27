@@ -4,6 +4,8 @@ Open **Usage** from the tab bar or the reminder above the left footer. **Refresh
 checks enabled accounts in parallel. Both views show **this computer’s accounts**,
 even in a remote Space. They share one in-memory snapshot across Spaces.
 
+![Usage panel with example Claude session and weekly gauges, Codex credits and an OpenRouter balance](../../gallery/account-usage/preview.png)
+
 - **Claude** shows session (5h) and weekly usage. In tight spaces the session wins
   unless the week is at least 80% used and higher. An expired reading is hidden.
 - **Codex** shows the week used. Credits are not dollars.

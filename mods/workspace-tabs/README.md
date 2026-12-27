@@ -6,6 +6,8 @@
 share the right panel. Click the active button to close it. Each Space remembers
 its selection without changing other layouts or the welcome screen.
 
+![Workbench tab bar with Preview active beside Map colours and Map labels, and Drafts selected among seven panel tools](../../gallery/workspace-tabs/preview.png)
+
 In **Settings → Look → Panel buttons**, choose **Icons only** to leave more
 room for terminal tabs even on a wide window. Hover over an icon for its name.
 **Auto** (default) shows labels when they fit, then switches to icons.

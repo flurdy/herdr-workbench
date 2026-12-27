@@ -3,6 +3,8 @@
 Open **Changes** to review local Git changes. Use **Beads** for a separate, read-only
 task list. Both are available from [Workspace Tabs](../workspace-tabs/README.md).
 
+![Changes in Focused mode showing staged, unstaged and untracked Atlas files, an outgoing commit and a map zoom diff](../../gallery/workspace-changes/preview.png)
+
 ## Choose a scope
 
 - **Focused** follows the active terminal’s Git checkout. No workspace file is required.

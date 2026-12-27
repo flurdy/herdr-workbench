@@ -4,6 +4,8 @@ Named local Spaces become bookmarks when their last terminal exits. Click a dimm
 bookmark to start a **new shell** with the same folder, icon and colour. Unnamed
 Spaces are temporary.
 
+![Spaces sidebar with Atlas selected, three other open Spaces and a dimmed Archive bookmark](../../gallery/project-spaces/preview.png)
+
 - Right-click to change the starting directory or forget an inactive bookmark.
 - Click **Spaces** to give Agents more room. The active Space and **+** stay visible.
   Click again to restore the split. On the narrow rail, use the chevron or folded mark.
