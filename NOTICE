@@ -6,8 +6,8 @@ and agent lists, adds the floating bell and uses a read-only Changes panel.
 The Workspace Changes panel adapts the virtual diff display of Herdr App
 0.1.21's changes mod (Apache-2.0) for workspace and focused views.
 Workspace Tabs adapts Herdr App 0.1.21's sheet-tabs (Apache-2.0).
-It uses the original sidebar.js and modifies main.js to show Files, Changes,
-PRs, Beads, Servers and Usage independently of the global welcome-screen selection, and to
+It uses the original sidebar.js and modifies main.js to group terminal tabs in a rounded tray,
+show Files, Changes, PRs, Beads, Servers, Drafts and Usage independently of the global welcome-screen selection, and
 hide window buttons the layout switches off. It also tints the layout for the
 Wallpaper setting. Original SHA-256:
   main.js    469b9d03ef5e12211584fb9eacb7523f7e9f61b316c38816d2acf897656ee091

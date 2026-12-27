@@ -1,5 +1,8 @@
 # Workspace Tabs
 
+Terminal tabs sit in a rounded tray. The active tab has an outline.
+Click a numbered arrow to pick a tab that’s scrolled out of view.
+
 **Files**, [Changes](../workspace-changes/README.md), [PRs](../pull-requests/README.md),
 [Beads](../workspace-changes/README.md#beads), [Servers](../project-spaces/README.md#servers),
 [Drafts](../prompt-drafts/README.md) and [Usage](../account-usage/README.md)
