@@ -3,6 +3,7 @@ import { View, div, svg, image, PathBuilder, Background } from "gpui-kit";
 import { Button, h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { spaces, panes, checking, run, openOverlay, closeOverlay, props, theme, window, shared, setShared, layout, layoutOptions, settings, appHome, readTextFile, writeTextFile } from "herdr";
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, railWidth, sidebarMode, sidebarWidthKey, resizeSidebar, rememberWidth, toggleSidebar, hideSidebar, showSidebar } from "./sidebar.js";
+import { panelButtons } from "./panel-buttons.js";
 import { captionWidth, windowButtons } from "./window-buttons.js";
 import { retint, wantedTint } from "./wallpaper.js";
 
@@ -261,19 +262,10 @@ export default class Tabs extends View {
       if (active >= 0) this.scroll.scroll_to_item(active);
     }
     const panel = findNode(root, "panel"), body = findNode(root, "panel-body");
-    const tools = [
-      ["files", "Files", "mods/files/file.svg", 70],
-      ["changes", "Changes", "mods/changes/changes.svg", 92],
-      ["beads", "Beads", "mods/workspace-tabs/beads.svg", 78],
-    ];
-    if (findNode(body, "prs")) tools.splice(2, 0, ["prs", "PRs", "mods/pull-requests/pull-requests.svg", 64]);
-    if (findNode(body, "servers")) tools.push(["servers", "Servers", "mods/workspace-tabs/servers.svg", 88]);
-    if (findNode(body, "drafts")) tools.push(["drafts", "Drafts", "mods/prompt-drafts/drafts.svg", 82]);
-    if (findNode(body, "usage")) tools.push(["usage", "Usage", "mods/account-usage/usage.svg", 78]);
-    const enabled = tools.map(([id]) => id);
+    const options = layoutOptions();
     const windows = w?.platform === "windows";
     const rowWidth = (this.rowWidth ?? Infinity) / settings().zoom;
-    const buttons = windowButtons(w, layoutOptions());
+    const buttons = windowButtons(w, options);
     const roomy = { size: windows ? 28 : 22, gap: 8, margin: 16 };
     const restore = sidebar?.hidden ? 28 : 0;
     const compact = rowWidth - Math.max(11, lightsPadding) - 12 - captionWidth(buttons.length, roomy) - restore - 28 < 90;
@@ -281,12 +273,8 @@ export default class Tabs extends View {
     const left = Math.max(compact ? 4 : 11, lightsPadding);
     const right = compact ? 4 : 12;
     const tabRoom = rowWidth - left - right - restore - captionWidth(buttons.length, caption) - 28;
-    // Keep room for the active tab before giving any of it to the panels.
-    const panelWidths = tools.reduce((sum, tool) => sum + tool[3], 0);
-    const iconWidths = tools.length * 32;
-    const panelLabels = tabRoom >= 110 + panelWidths;
-    const panelIcons = panelLabels || tabRoom >= 110 + iconWidths;
-    const tabWidth = tabRoom - (panelLabels ? panelWidths : panelIcons ? iconWidths : 0);
+    const { tools, showLabels, visible, tabWidth } = panelButtons(body?.children ?? [], tabRoom, options.panel_buttons);
+    const enabled = tools.map(([id]) => id);
     const narrowTab = tabWidth < 145;
 
     const stop = (_e, cx) => cx.stop_propagation();
@@ -366,10 +354,10 @@ export default class Tabs extends View {
     const panelButton = (id, label, icon) => {
       const on = panel && !panel.hidden && body?.active === id;
       return h_flex().id(`panel-${id}`).h(28).px(9).gap(6).flex_none().items_center().rounded(7)
-        .accessibility_label(label).when(!panelLabels, el => el.tooltip(label))
+        .accessibility_label(label).when(!showLabels, el => el.tooltip(label))
         .text_size(12.5).when(on, el => el.bg(t.selected)).text_color(on ? t.foreground : t.muted)
         .hover(s => s.bg(t.hover)).on_mouse_down("left", stop)
-        .on_click((_e, cx) => this.choosePanel(space, on ? null : id, cx)).child(svg(icon).size(14)).when(panelLabels, el => el.child(label));
+        .on_click((_e, cx) => this.choosePanel(space, on ? null : id, cx)).child(svg(icon).size(14)).when(showLabels, el => el.child(label));
     };
     const windowIcon = name => svg(`mods/tabs/win-${name}.svg`).size(windows && !compact ? 16 : 14);
     const windowButton = {
@@ -403,7 +391,7 @@ export default class Tabs extends View {
         .child(button("tab-new", svg("mods/workspace-chrome/plus.svg").size(15), "New tab", () => openOverlay({ mod: "new-menu", kind: "popup", width: 250, height: 512 }))))
       .child(div().flex_1())
       .child(h_flex().h(TAB_HEIGHT).self_end().flex_none().items_center()
-        .when(panelIcons, el => el.children(tools.map(([id, label, icon]) => panelButton(id, label, icon))))
+        .when(visible, el => el.children(tools.map(([id, label, icon]) => panelButton(id, label, icon))))
         .when(buttons.length > 0, el => el.child(h_flex().ml(caption.margin).gap(caption.gap).flex_none()
           .children(buttons.map(id => windowButton[id]())))));
   }

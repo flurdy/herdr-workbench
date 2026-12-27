@@ -6,9 +6,19 @@
 share the right panel. Click the active button to close it. Each Space remembers
 its selection without changing other layouts or the welcome screen.
 
-Buttons shrink to icons, then hide to leave room for a terminal tab.
-In **Settings → Look**, you can hide **Minimise**, **Maximise** and **Close**
-individually. All three show by default.
+In **Settings → Look → Panel buttons**, choose **Icons only** to leave more
+room for terminal tabs even on a wide window. Hover over an icon for its name.
+**Auto** (default) shows labels when they fit, then switches to icons.
+Both modes hide the buttons if even the icons would crowd the active tab.
+Herdr remembers this choice for the Workbench layout, across Spaces.
+
+For an existing standalone layout with Workspace Tabs, [refresh the mod](../../docs/guide.md#upgrading)
+first. Preview with `make panel-buttons-plan`, then use `make enable-panel-buttons`
+to back up the layout and add the choice without changing saved preferences.
+Linked layouts already include the choice.
+
+The **Minimise**, **Maximise** and **Close** switches are separate.
+All three window controls show by default.
 
 ## Wallpaper
 

@@ -211,6 +211,22 @@
       "label": "Container discovery",
       "default": false
     },
+    "panel_buttons": {
+      "kind": "choice",
+      "label": "Panel buttons",
+      "description": "Hide labels to leave more room for terminal tabs.",
+      "default": "auto",
+      "choices": [
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "icons",
+          "label": "Icons only"
+        }
+      ]
+    },
     "minimize_button": {
       "kind": "switch",
       "label": "Minimise button",

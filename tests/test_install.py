@@ -414,6 +414,37 @@ class Installation(unittest.TestCase):
         dest.write_text(two_panel_layout())
         self.make("enable-usage", success=False)
 
+    def test_panel_button_choice_is_an_independent_standalone_upgrade(self):
+        dest = self.home / LAYOUT
+        expected = without_usage()  # Workspace Tabs, but no optional tools.
+        previous = without_usage()
+        del previous["options"]["panel_buttons"]
+        original = json.dumps(previous)
+        dest.write_text(original)
+        for name in MODS:
+            if name not in ("account-usage", "pull-requests", "prompt-drafts"):
+                shutil.copytree(ROOT / "mods" / name, self.home / "mods" / name)
+        settings = self.home / "settings.json"
+        preferences = '{"layouts":{"workbench":{"pane_gaps":"8"}}}'
+        settings.write_text(preferences)
+        self.make("enable-buttons")
+        self.assertIn(b"Icons only", self.make("panel-buttons-plan"))
+        self.assertEqual(dest.read_text(), original)
+        self.assertFalse((self.home / BACKUPS).exists())
+        self.make("enable-panel-buttons")
+        self.make("enable-panel-buttons")
+        self.assertEqual(json.loads(dest.read_text()), expected)
+        self.assertEqual(settings.read_text(), preferences)
+        (backup,) = (self.home / BACKUPS).iterdir()
+        self.assertEqual((backup / LAYOUT).read_text(), original)
+        stock = json.loads(two_panel_layout())
+        del stock["options"]["panel_buttons"]
+        expected["options"]["panel_buttons"]["default"] = "icons"
+        for layout in (stock, expected):
+            dest.write_text(json.dumps(layout))
+            self.make("enable-panel-buttons", success=False)
+            self.assertEqual(json.loads(dest.read_text()), layout)
+
     def test_window_button_switches_are_opt_in_for_existing_copies(self):
         dest = self.home / LAYOUT
         names = ("minimize_button", "maximize_button", "close_button")

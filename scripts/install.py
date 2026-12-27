@@ -137,17 +137,20 @@ def upgraded_layout(original, upgrade="changes"):
             target["panel-body"]["children"].remove(target["usage"])
     elif pair.get("tabs", {}).get("content") != {"mod": "workspace-tabs"}:
         raise ValueError("Usage requires Workspace Tabs")
-    # The three switches come as a set; a partial one is a personal edit.
-    if not any(key in layout.get("options", {}) for key in WINDOW_BUTTONS):
-        if upgrade == "buttons":
+    # Independent opt-ins. A partial set of window switches is a personal edit.
+    for feature, keys in (
+        ("buttons", WINDOW_BUTTONS),
+        ("panel-buttons", ("panel_buttons",)),
+    ):
+        if any(key in layout.get("options", {}) for key in keys):
+            continue
+        if upgrade == feature:
             if pair.get("tabs", {}).get("content") != {"mod": "workspace-tabs"}:
                 raise ValueError("Enable the separate panel buttons first")
-            layout["options"].update(
-                {key: expected["options"][key] for key in WINDOW_BUTTONS}
-            )
+            layout["options"].update({key: expected["options"][key] for key in keys})
             old = True
         else:
-            for key in WINDOW_BUTTONS:
+            for key in keys:
                 del expected["options"][key]
     if pair.get("spaces", {}).get("min") == 90:
         if upgrade == "spaces":
@@ -339,6 +342,7 @@ def enable_panel(home, write, upgrade):
         ),
         "spaces": ("project-spaces", "lower only the Spaces minimum from 90 to 32 px"),
         "usage": ("account-usage", "add the Usage reminder and right panel tool"),
+        "panel-buttons": ("workspace-tabs", "add Panel buttons: Auto / Icons only"),
         "buttons": (
             "workspace-tabs",
             "add switches for the Minimise, Maximise and Close buttons",
@@ -460,6 +464,7 @@ def main(action):
         "spaces",
         "usage",
         "buttons",
+        "panel-buttons",
         "prs",
         "servers",
         "drafts",
