@@ -28,6 +28,9 @@ Check for conflicts before merging the three `layout:workbench` bindings from
 - **Standalone mods:** review `make update-plan` before running `make update`. It skips
   linked or missing mods, layouts and keys. Restore replaced or removed files from
   `.herdr-mods-backup/<UTC time>/` in the Herdr home if needed.
+- **Drafts on a standalone layout:** after refreshing Workspace Tabs, preview
+  `make drafts-plan`. On a matching layout with Servers, `make enable-drafts`
+  installs Prompt Drafts if missing, backs up the layout and adds the panel.
 
 Herdr reloads mods as files change. Check `herdr-app status` afterwards.
 Keep local settings, bookmarks, session data and caches out of the checkout.

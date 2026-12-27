@@ -29,6 +29,7 @@ Choose a tool below for setup and shortcuts.
 | [PRs](mods/pull-requests/README.md) | Track open PRs and review requests, or hand work to an agent. |
 | [Beads](mods/workspace-changes/README.md#beads) | Browse tasks, acceptance criteria and comments without claiming work. |
 | [Servers](mods/project-spaces/README.md#servers) | Find dev servers and Docker Compose ports. Open a local URL or focus a terminal. |
+| [Drafts](mods/prompt-drafts/README.md) | Queue and edit prompts, then copy any draft for manual paste. |
 | [Usage](mods/account-usage/README.md) | Check limits across Claude profiles, Codex usage and your OpenRouter balance. |
 
 ## Quick start

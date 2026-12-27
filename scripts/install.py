@@ -21,6 +21,7 @@ MODS = (
     "account-usage",
     "link-hints",
     "pull-requests",
+    "prompt-drafts",
     "workspace-changes",
 )
 LAYOUT = Path("layouts/workbench.json")
@@ -108,22 +109,20 @@ def upgraded_layout(original, upgrade="changes"):
 
     # New tools append to the stack. Older upgrades must keep their original scope.
     pair = {n.get("id"): n for n in nodes(layout)}
-    if "servers" not in pair:
-        if upgrade == "servers":
-            if "prs" not in pair:
-                raise ValueError("Enable PRs first")
-            pair["panel-body"]["children"].append(target["servers"])
+    for block, previous, label in (
+        ("drafts", "servers", "Servers"),
+        ("servers", "prs", "PRs"),
+        ("prs", "usage", "Usage"),
+    ):
+        if block in pair:
+            continue
+        if upgrade == block:
+            if previous not in pair:
+                raise ValueError(f"Enable {label} first")
+            pair["panel-body"]["children"].append(target[block])
             old = True
         else:
-            target["panel-body"]["children"].remove(target["servers"])
-    if "prs" not in pair:
-        if upgrade == "prs":
-            if "usage" not in pair:
-                raise ValueError("Enable Usage first")
-            pair["panel-body"]["children"].append(target["prs"])
-            old = True
-        else:
-            target["panel-body"]["children"].remove(target["prs"])
+            target["panel-body"]["children"].remove(target[block])
     # Usage is a pair. Never silently repair a missing half or add it during
     # an older upgrade, which must keep its original scope.
     if "usage" not in pair and "usage-summary" not in pair:
@@ -346,6 +345,7 @@ def enable_panel(home, write, upgrade):
         ),
         "prs": ("pull-requests", "add the PRs right panel tool"),
         "servers": ("project-spaces", "add the read-only Servers right panel tool"),
+        "drafts": ("prompt-drafts", "add the Drafts right panel tool"),
         "wallpaper": ("workspace-tabs", "set Wallpaper choices to Off, 3%, 6%, 10%"),
     }[upgrade]
     prefix = upgrade + "-"
@@ -367,7 +367,11 @@ def enable_panel(home, write, upgrade):
     # No layout refers to Link Hints, so an upgrade does not need it.
     allowed = {str(mod), str(home / "mods/link-hints")}
     present = {n.get("id") for n in nodes(layout or json.loads(original))}
-    for block, needed in (("usage", "account-usage"), ("prs", "pull-requests")):
+    for block, needed in (
+        ("usage", "account-usage"),
+        ("prs", "pull-requests"),
+        ("drafts", "prompt-drafts"),
+    ):
         if block not in present:
             allowed.add(str(home / "mods" / needed))
     if (
@@ -458,6 +462,7 @@ def main(action):
         "buttons",
         "prs",
         "servers",
+        "drafts",
         "wallpaper",
     ):
         if action in (f"{upgrade}-plan", f"enable-{upgrade}"):

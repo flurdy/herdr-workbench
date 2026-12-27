@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-INSTALL_TARGETS := apply-plan apply verify-apply update-plan update changes-plan enable-changes panels-plan enable-panels spaces-plan enable-spaces usage-plan enable-usage buttons-plan enable-buttons prs-plan enable-prs servers-plan enable-servers wallpaper-plan enable-wallpaper usage-config-plan configure-usage
+INSTALL_TARGETS := apply-plan apply verify-apply update-plan update changes-plan enable-changes panels-plan enable-panels spaces-plan enable-spaces usage-plan enable-usage buttons-plan enable-buttons prs-plan enable-prs servers-plan enable-servers drafts-plan enable-drafts wallpaper-plan enable-wallpaper usage-config-plan configure-usage
 .PHONY: help test check package-changes workbench-plan migrate-workbench $(INSTALL_TARGETS)
 
 help:
@@ -24,6 +24,8 @@ help:
 	@echo "enable-buttons  Back up the standalone layout and add the window button switches"
 	@echo "servers-plan  Preview the read-only Servers right panel tool"
 	@echo "enable-servers  Back up the standalone layout and add Servers"
+	@echo "drafts-plan   Preview the manual prompt queue"
+	@echo "enable-drafts Install Prompt Drafts and back up the standalone layout before enabling it"
 	@echo "prs-plan      Preview the PRs right panel tool"
 	@echo "enable-prs    Install Pull Requests and back up the standalone layout before enabling it"
 	@echo "wallpaper-plan  Preview the Wallpaper setting for the terminals"

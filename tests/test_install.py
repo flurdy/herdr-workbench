@@ -18,6 +18,7 @@ MODS = (
     "account-usage",
     "link-hints",
     "pull-requests",
+    "prompt-drafts",
     "workspace-changes",
 )
 LAYOUT = Path("layouts/workbench.json")
@@ -32,8 +33,15 @@ def nodes(node):
         yield from nodes(child)
 
 
-def without_servers():
+def without_drafts():
     layout = json.loads((ROOT / LAYOUT).read_text())
+    body = next(n for n in nodes(layout) if n["id"] == "panel-body")
+    assert body["children"].pop()["id"] == "drafts"
+    return layout
+
+
+def without_servers():
+    layout = without_drafts()
     body = next(n for n in nodes(layout) if n["id"] == "panel-body")
     assert body["children"].pop()["id"] == "servers"
     return layout
@@ -444,9 +452,35 @@ class Installation(unittest.TestCase):
             "enable-buttons",
             "enable-prs",
             "enable-servers",
+            "enable-drafts",
         ):
             self.make(step)
         self.assertEqual(json.loads(dest.read_text()), expected)
+
+    def test_drafts_upgrade_is_optional_and_backs_up_the_previous_layout(self):
+        dest = self.home / LAYOUT
+        original = json.dumps(without_drafts())
+        dest.write_text(original)
+        for name in MODS:
+            if name != "prompt-drafts":
+                shutil.copytree(ROOT / "mods" / name, self.home / "mods" / name)
+        mod = self.home / "mods/prompt-drafts"
+        self.assertIn(b"Drafts", self.make("drafts-plan"))
+        self.assertEqual(dest.read_text(), original)
+        self.assertFalse(mod.exists())
+        self.make("enable-drafts")
+        self.assertTrue((mod / "main.js").is_file())
+        self.assertEqual(
+            json.loads(dest.read_text()), json.loads((ROOT / LAYOUT).read_text())
+        )
+        self.make("enable-drafts")
+        (backup,) = (self.home / BACKUPS).iterdir()
+        self.assertEqual((backup / LAYOUT).read_text(), original)
+        self.make("verify-apply")
+        for layout in (dict(without_drafts(), personal=True), without_servers()):
+            dest.write_text(json.dumps(layout))
+            self.make("enable-drafts", success=False)
+            self.assertEqual(json.loads(dest.read_text()), layout)
 
     def test_servers_upgrade_only_appends_the_read_only_panel(self):
         dest = self.home / LAYOUT
@@ -457,9 +491,7 @@ class Installation(unittest.TestCase):
         self.assertIn(b"Servers", self.make("servers-plan"))
         self.assertEqual(dest.read_text(), original)
         self.make("enable-servers")
-        self.assertEqual(
-            json.loads(dest.read_text()), json.loads((ROOT / LAYOUT).read_text())
-        )
+        self.assertEqual(json.loads(dest.read_text()), without_drafts())
         self.make("enable-servers")
         (backup,) = (self.home / BACKUPS).iterdir()
         self.assertEqual((backup / LAYOUT).read_text(), original)
@@ -814,7 +846,13 @@ class Installation(unittest.TestCase):
         self.assertEqual(
             set(pins),
             set(MODS)
-            - {"workspace-changes", "workspace-tabs", "account-usage", "pull-requests"},
+            - {
+                "workspace-changes",
+                "workspace-tabs",
+                "account-usage",
+                "pull-requests",
+                "prompt-drafts",
+            },
         )
         for pin in pins.values():
             self.assertRegex(pin["commit"], r"^[a-f0-9]{40}$")

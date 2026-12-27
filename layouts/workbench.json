@@ -451,6 +451,13 @@
                               "servers": true
                             }
                           }
+                        },
+                        {
+                          "id": "drafts",
+                          "type": "block",
+                          "content": {
+                            "mod": "prompt-drafts"
+                          }
                         }
                       ],
                       "active": "files"
